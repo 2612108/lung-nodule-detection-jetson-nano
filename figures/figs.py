@@ -39,9 +39,9 @@ def fig3():
     W, H = 181, 74; p = Page(W, H); S = ['#2a78d6', '#6b4fc4', '#1a8a5f']
     def sl(x, y, c, m, w=17, h=11, f=.18): p.a.add_patch(Polygon([(x, y), (x + w, y), (x + w + 5, y + h), (x + 5, y + h)], closed=True, fc=tint(c, f), ec=c, lw=1.1, zorder=4)); m and p.t(x + w / 2 + 2.5, y + h / 2, m)
     p.box(1, 1, 80, 72, MUT, 0, 1); p.box(91, 1, 89, 72, C := '#d9480f', 0, 1); p.t(41, 67.5, "(a) Original 3D convolution", weight="bold", fontsize=10); p.t(135.5, 67.5, "(b) Same sum as one 2D convolution", weight="bold", fontsize=10, color=C)
-    for i, (c, m) in enumerate(zip(S, ("z − 1", "z", "z + 1"))): sl(5, 14 + i * 14.5, c, f"slice {m}"); p.t(39, 19.5 + i * 14.5, f"$W_{{{('−1', '0', '+1')[i]}}}$", fontsize=11, color=c, weight="bold"); p.arr((27.5, 19.5 + i * 14.5), (34.5, 19.5 + i * 14.5), 1.2); p.arr((43, 19.5 + i * 14.5), (52, 34 + (i - 1) * 2.5), 1.2)
+    for i, (c, m) in enumerate(zip(S, ("z − 1", "z", "z + 1"))): sl(5, 14 + i * 14.5, c, f"slice {m}"); p.t(39, 19.5 + i * 14.5, f"$W_{{{('−1', '0', '+1')[i]}}}$", fontsize=12, color=c, weight="bold"); p.arr((27.5, 19.5 + i * 14.5), (34.5, 19.5 + i * 14.5), 1.2); p.arr((43, 19.5 + i * 14.5), (52, 34 + (i - 1) * 2.5), 1.2)
     p.a.add_patch(Circle((55.5, 34), 3, fc="white", ec="black", lw=1.1, zorder=6)); p.t(55.5, 34, "+", fontsize=12); p.arr((58.9, 34), (62.6, 34), 1.2); sl(61.5, 28.5, '#8a94a0', "out z", w=11); p.t(41, 7, "kernel 3×3×3; volume C×H×W×D", fontsize=8.6)
-    for i, (c, m) in enumerate(zip(S, ("z − 1", "z", "z + 1"))): p.a.add_patch(Rectangle((95, 24 + i * 8), 21, 8, fc=tint(c, .18), ec=c, lw=1.1, zorder=4)); p.t(105.5, 28 + i * 8, f"C ch., {m}")
+    for i, (c, m) in enumerate(zip(S, ("z − 1", "z", "z + 1"))): p.a.add_patch(Rectangle((95, 40 - i * 8), 21, 8, fc=tint(c, .18), ec=c, lw=1.1, zorder=4)); p.t(105.5, 44 - i * 8, f"C ch., {m}")
     p.t(95, 53.5, "stacked channels", weight="bold", fontsize=8.6, ha="left"); p.arr((117, 36), (122, 36), 1.2); p.box(123, 25, 25, 22, C, .1); p.t(135.5, 40, "2D kernel", weight="bold"); p.t(135.5, 34.5, "3×3"); p.t(135.5, 29.5, "3C → N"); p.arr((149, 36), (154, 36), 1.2); sl(154, 30.5, '#8a94a0', "out z", w=18)
     p.t(135.5, 16, "the D slices form the batch: D×3C×H×W in, D×N×H×W out", fontsize=8.6); p.t(135.5, 8, "same weights, same multiplications", weight="bold", fontsize=8.8); p.save("p_conv")
 def fig3x():
